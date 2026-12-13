@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Jumia Style Shop - Dar es Salaam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Arial;
+            background: #f5f5f5
+        }
+
+        .header {
+            background: #FF6A00;
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px
+        }
+
+        .search {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px
+        }
+
+        .categories {
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .cat-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer
+        }
+
+        .cat-btn.active {
+            background: #FF6A00;
+            color: white;
+            border-color: #FF6A00
+        }
+
+        .cart-bar {
+            background: white;
+            margin: 0 20px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px #ddd
+        }
+
+        #checkout {
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px
+        }
+
+        .shop {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 20px
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px #ddd
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 15px #ccc;
+            transform: translateY(-3px)
+        }
+
+        .price {
+            color: #FF6A00;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 8px 0
+        }
+
+        .old {
+            color: #999;
+            font-size: 13px;
+            text-decoration: line-through
+        }
+
+        .add-btn {
+            background: #FF6A00;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold
+        }
+
+        .add-btn:hover {
+            background: #e55a00
+        }
+
+        .discount {
+            background: #FF6A00;
+            color: white;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 5px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🛍️ Ashrafu Shop - Dar es Salaam</h1>
+        <input class="search" id="search" placeholder="🔍 Search for products... T-Shirt, Phone, Watch..."
+            oninput="filterProducts()">
+    </div>
+    <div class="categories">
+        <button class="cat-btn active" onclick="setCat('All',this)">All</button>
+        <button class="cat-btn" onclick="setCat('Fashion',this)">👕 Fashion</button>
+        <button class="cat-btn" onclick="setCat('Electronics',this)">📱 Electronics</button>
+    </div>
+    <div class="cart-bar" id="cart">🛒 Cart: 0 items - Total: 0 TZS</div>
+    <div class="shop" id="shop">Loading...</div>
+    <script>
+        let allProducts = [];
+        let cart = [];
+        let currentCat = 'All';
+        let myPhone = "255715146945";
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCart();
+            alert(name + ' added to cart! ✅');
+        }
+        function updateCart() {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let list = cart.map(i => i.name + ' - ' + i.price + ' TZS').join('<br>');
+            document.getElementById('cart').innerHTML =
+                '🛒 Cart: ' + cart.length + ' items - Total: ' + total + ' TZS<br>' + list +
+                '<br><button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
+        }
+        function checkout() {
+            if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let msg = "Hello! I want to order:%0A";
+            cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
+            msg += "%0ATotal: " + total + " TZS";
+            window.open('https://wa.me/' + myPhone + '?text=' + msg, '_blank');
+        }
+        function setCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        }
+        function filterProducts() {
+            let q = document.getElementById('search').value.toLowerCase();
+            let filtered = allProducts.filter(p => {
+                let matchSearch = p.name.toLowerCase().includes(q);
+                let matchCat = currentCat === 'All' || p.cat === currentCat;
+                return matchSearch && matchCat;
+            });
+            showProducts(filtered);
+        }
+        function showProducts(products) {
+            if (products.length === 0) {
+                document.getElementById('shop').innerHTML = '<p style="padding:20px">No products found 😢</p>';
+                return;
+            }
+            document.getElementById('shop').innerHTML = products.map(p => {
+                let disc = Math.round((1 - p.price / p.old) * 100);
+                return `<div class="card">
+      <div><span class="discount">-${disc}%</span></div>
+      <div style="font-size:60px;margin:10px 0">${p.img}</div>
+      <h3>${p.name}</h3>
+      <p style="color:#999;font-size:13px">${p.cat}</p>
+      <div class="price">${p.price.toLocaleString()} TZS</div>
+      <div class="old">${p.old.toLocaleString()} TZS</div>
+      <button class="add-btn" onclick="addToCart('${p.name}', ${p.price})">ADD TO CART</button>
+    </div>`;
+            }).join('');
+        }
+        fetch('/api/products')
+            .then(r => r.json())
+            .then(products => { allProducts = products; showProducts(products); })
+    </script>
+</body>
+
+</html>
