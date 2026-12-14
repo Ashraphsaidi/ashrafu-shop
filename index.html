@@ -209,9 +209,17 @@
     </div>`;
             }).join('');
         }
-        fetch('/api/products')
-            .then(r => r.json())
-            .then(products => { allProducts = products; showProducts(products); })
+        const defaultProducts = [
+{name:'Classic T-Shirt',price:25000,old:35000,img:'👕',cat:'Fashion',disc:'20% OFF'},
+{name:'Smart Watch',price:120000,old:150000,img:'⌚',cat:'Electronics',disc:'20% OFF'},
+{name:'Sofa Set',price:850000,old:950000,img:'🛋️',cat:'Home',disc:'11% OFF'},
+{name:'Face Cream',price:35000,old:45000,img:'🧴',cat:'Beauty',disc:'22% OFF'},
+{name:'Football',price:40000,old:50000,img:'⚽',cat:'Sports',disc:'20% OFF'},
+{name:'Headphones',price:75000,old:95000,img:'🎧',cat:'Electronics',disc:'21% OFF'}
+];
+let saved = JSON.parse(localStorage.getItem('ashrafu_products')||'[]');
+allProducts = saved.length ? saved : defaultProducts;
+showProducts(allProducts);
     </script>
 </body>
 
