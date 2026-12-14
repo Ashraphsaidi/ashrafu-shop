@@ -217,9 +217,10 @@
 {name:'Football',price:40000,old:50000,img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500',cat:'Sports',disc:'20% OFF'},
 {name:'Headphones',price:75000,old:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',cat:'Electronics',disc:'21% OFF'}
 ];
-let saved = JSON.parse(localStorage.getItem('ashrafu_products')||'[]');
-allProducts = saved.length ? saved : defaultProducts;
-showProducts(allProducts);
+fetch('https://ashrafu-shop.onrender.com/api/products')
+.then(r => r.json())
+.then(products => { allProducts = products.length ? products : defaultProducts; showProducts(allProducts); })
+.catch(() => { allProducts = defaultProducts; showProducts(allProducts); });
     </script>
 </body>
 
