@@ -178,7 +178,7 @@
         }
         function updateCart() {
   let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location').value || 5000);
+  let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
   if(subtotal >= 100000) delivery = 0;
   let total = subtotal + delivery;
 
@@ -206,7 +206,7 @@
   let address = prompt("Your Location / Delivery Address:");
 if(!address) return;
 let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location').value || 5000);
+let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
 if(subtotal >= 100000) delivery = 0;
 let total = subtotal + delivery;
 let items = cart.map(i => i.name + " x1").join(", ");
