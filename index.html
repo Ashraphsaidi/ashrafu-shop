@@ -203,18 +203,24 @@
   if(!name) return;
   let phone = prompt("Your Phone Number:");
   if(!phone) return;
-  let location = prompt("Your Location / Delivery Address:");
-  if(!location) return;
-  let total = cart.reduce((sum, item) => sum + item.price, 0);
-  let items = cart.map(i => i.name + " x1").join(", ");
-  try {
-    await window.saveOrderToFirebase({
-      id: "ORD-" + Date.now(),
-      date: new Date().toLocaleString(),
-      name: name, phone: phone, location: location,
-      items: items, total: total, subtotal: total, delivery: 0,
-      payment: "WhatsApp / M-Pesa", mpesaCode: "-", status: "New"
-    });
+  let address = prompt("Your Location / Delivery Address:");
+if(!address) return;
+let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location').value || 5000);
+if(subtotal >= 100000) delivery = 0;
+let total = subtotal + delivery;
+let items = cart.map(i => i.name + " x1").join(", ");
+try {
+  await window.saveOrderToFirebase({
+    id: "ORD-" + Date.now(),
+    date: new Date().toLocaleString(),
+    name: name, phone: phone,
+    location: address,
+    items: items, total: total,
+    subtotal: subtotal, delivery: delivery,
+    payment: "WhatsApp / M-Pesa",
+    mpesaCode: "-", status: "New"
+  });
   }  catch(e){ alert("Save error: " + e.message); }
   let msg = "Hello! I want to order:%0A";
   cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
