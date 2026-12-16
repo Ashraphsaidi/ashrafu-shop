@@ -232,11 +232,33 @@
 {name:'Football',price:40000,old:50000,img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500',cat:'Sports',disc:'20% OFF'},
 {name:'Headphones',price:75000,old:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',cat:'Electronics',disc:'21% OFF'}
 ];
-fetch('https://ashrafu-shop.onrender.com/api/products')
-.then(r => r.json())
-.then(products => { allProducts = products.length ? products : defaultProducts; showProducts(allProducts); })
-.catch(() => { allProducts = defaultProducts; showProducts(allProducts); });
     </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDSVAUzc_PhAjYIz33d3IeVLOYDqkANyhk",
+  authDomain: "ashrafu-shop.firebaseapp.com",
+  projectId: "ashrafu-shop",
+  storageBucket: "ashrafu-shop.firebasestorage.app",
+  messagingSenderId: "833963689705",
+  appId: "1:833963689705:web:527fb9d1e59bbc2ad61278"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Listen LIVE to Firebase - when Admin adds/deletes, shop updates for EVERYONE
+onSnapshot(collection(db, "products"), (snapshot) => {
+  let firebaseProducts = snapshot.docs.map(doc => doc.data());
+  allProducts = firebaseProducts.length ? firebaseProducts : defaultProducts;
+  showProducts(allProducts);
+  filterProducts();
+}, (error) => {
+  allProducts = defaultProducts;
+  showProducts(allProducts);
+});
+</script>
 <div style="background:#ffeef0; padding:15px; text-align:center; font-weight:bold; margin:20px; border-radius:10px;">
 💰 HOW TO PAY - LIPA NA M-PESA<br>
 1. Order on WhatsApp<br>
