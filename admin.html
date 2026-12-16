@@ -253,193 +253,163 @@
         <button onclick="logout()"
             style="background:none;border:none;color:#999;cursor:pointer;width:100%;padding:12px">Logout</button>
     </div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    <script>
-        // ============ CONFIG - CHANGE THESE ============
-        // const BACKEND_URL = "https://shop-tz-backend.onrender.com"; // 👈 YOUR RENDER URL HERE
-        const BACKEND_URL = "https://ashrafu-shop.onrender.com";
-        const ADMIN_PASS = "1234"; // 👈 YOUR PASSWORD HERE
-        const SHOP_NAME = "shop-tz";
-        // ===============================================
+const firebaseConfig = {
+  apiKey: "AIzaSyDSVAUzc_PhAjYIz33d3IeVLOYDqkANyhk",
+  authDomain: "ashrafu-shop.firebaseapp.com",
+  projectId: "ashrafu-shop",
+  storageBucket: "ashrafu-shop.firebasestorage.app",
+  messagingSenderId: "833963689705",
+  appId: "1:833963689705:web:527fb9d1e59bbc2ad61278"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ADMIN_PASS = "1234";
+let orderFilter = "All";
+let allProductsCache = [];
+let allOrdersCache = [];
 
-        let orderFilter = "All";
-        let allProductsCache = [];
-        let allOrdersCache = [];
+// Make functions work with onclick
+window.login = login; window.logout = logout; window.showTab = showTab;
+window.useEmoji = useEmoji; window.addProduct = addProduct; window.deleteProduct = deleteProduct;
+window.filterOrders = filterOrders; window.clearOrders = clearOrders; window.renderOrders = renderOrders;
+window.changeStatus = changeStatus; window.deleteOrder = deleteOrder; window.exportOrders = exportOrders;
+window.saveSettings = saveSettings; window.changePass = changePass; window.renderAdmin = renderAdmin;
 
-        function login() {
-            let pass = document.getElementById('passInput').value;
-            let savedPass = localStorage.getItem('shop_admin_pass') || ADMIN_PASS;
-            if (pass === savedPass) {
-                localStorage.setItem('shop_admin', '1');
-                showAdmin();
-            } else {
-                document.getElementById('loginError').style.display = 'block';
-            }
-        }
-        function logout() { localStorage.removeItem('shop_admin'); location.reload(); }
-        function showAdmin() {
-            document.getElementById('loginBox').style.display = 'none';
-            document.getElementById('adminBox').style.display = 'block';
-            loadSettings();
-            checkBackend();
-            renderAdmin();
-            renderOrders();
-            // Auto-refresh orders every 10 seconds
-            setInterval(renderOrders, 10000);
-        }
-        if (localStorage.getItem('shop_admin') === '1') showAdmin();
+function login(){
+  let pass = document.getElementById('passInput').value;
+  let savedPass = localStorage.getItem('shop_admin_pass') || ADMIN_PASS;
+  if(pass === savedPass){ localStorage.setItem('shop_admin','1'); showAdmin(); }
+  else document.getElementById('loginError').style.display='block';
+}
+function logout(){ localStorage.removeItem('shop_admin'); location.reload(); }
+function showAdmin(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('adminBox').style.display='block';
+  loadSettings();
+  document.getElementById('backendStatus').innerText="Connected ✅ Firebase";
+  document.getElementById('backendStatus').style.color="#25D366";
+  listenProducts(); listenOrders();
+  setInterval(renderOrders, 10000);
+}
+if(localStorage.getItem('shop_admin')==='1') showAdmin();
 
-        async function checkBackend() {
-            try {
-                let res = await fetch(BACKEND_URL + "/api/products");
-                if (res.ok) { document.getElementById('backendStatus').innerText = "Connected ✅"; document.getElementById('backendStatus').style.color = "#25D366"; }
-                else throw new Error();
-            } catch (e) { document.getElementById('backendStatus').innerText = "Offline ❌ Check BACKEND_URL"; document.getElementById('backendStatus').style.color = "#E40000"; }
-        }
+function showTab(tab){
+  document.getElementById('tab-products').style.display = tab==='products'?'block':'none';
+  document.getElementById('tab-orders').style.display = tab==='orders'?'block':'none';
+  document.getElementById('tab-settings').style.display = tab==='settings'?'block':'none';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tabBtn'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+  if(tab==='orders') renderOrders();
+  if(tab==='products') renderAdmin();
+}
+function useEmoji(e){ document.getElementById('pImg').value=e; }
 
-        function showTab(tab) {
-            document.getElementById('tab-products').style.display = tab === 'products' ? 'block' : 'none';
-            document.getElementById('tab-orders').style.display = tab === 'orders' ? 'block' : 'none';
-            document.getElementById('tab-settings').style.display = tab === 'settings' ? 'block' : 'none';
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('tabBtn' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-            if (tab === 'orders') renderOrders();
-            if (tab === 'products') renderAdmin();
-        }
-
-        function useEmoji(e) { document.getElementById('pImg').value = e; }
-
-        // ===== PRODUCTS =====
-        async function getProducts() {
-            try {
-                let res = await fetch(BACKEND_URL + "/api/products");
-                return await res.json();
-            } catch (e) { return products = [{ id: 1, name: "Classic T-Shirt", price: 25000, old: 35000, cat: "Fashion", img: "👕" },]; }
-        }
-        async function renderAdmin() {
-            let list = await getProducts();
-            allProductsCache = list;
-            let q = (document.getElementById('searchProduct')?.value || "").toLowerCase();
-            if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
-            document.getElementById('pCount').innerText = allProductsCache.length;
-            if (list.length === 0) { document.getElementById('adminList').innerHTML = "<p style='color:#999;text-align:center'>No products found</p>"; return; }
-            document.getElementById('adminList').innerHTML = list.map(p => `
+function listenProducts(){
+  onSnapshot(collection(db,"products"), (snap)=>{
+    allProductsCache = snap.docs.map(d=>({docId:d.id, ...d.data()}));
+    renderAdmin();
+  });
+}
+function renderAdmin(){
+  let list = [...allProductsCache];
+  let q = (document.getElementById('searchProduct')?.value || "").toLowerCase();
+  if(q) list = list.filter(p=>p.name.toLowerCase().includes(q));
+  document.getElementById('pCount').innerText = allProductsCache.length;
+  if(list.length===0){ document.getElementById('adminList').innerHTML="<p style='color:#999;text-align:center'>No products found</p>"; return; }
+  document.getElementById('adminList').innerHTML = list.map(p=>`
     <div class="admin-item">
       <div style="display:flex;gap:10px;align-items:center">
         <span style="font-size:28px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#f8f8f8;border-radius:10px;overflow:hidden">${p.img && p.img.startsWith('http') ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">` : p.img}</span>
         <div><b>${p.name}</b><br><span style="color:#666">TSh ${p.price.toLocaleString()} • ${p.cat} ${p.old ? `• <s>${p.old.toLocaleString()}</s>` : ''}</span></div>
       </div>
-      <button class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
-    </div>
-  `).join('');
-        }
-        async function addProduct(){
-let name=document.getElementById('pName').value.trim();
-let price=Number(document.getElementById('pPrice').value);
-let old=Number(document.getElementById('pOld').value)||0;
-let cat=document.getElementById('pCat').value;
-let img=document.getElementById('pImg').value.trim()||'📦';
-if(!name||!price) return alert('Fill name and price');
-await fetch(BACKEND_URL+'/api/products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,price,old,cat,img})});
-alert('Product Added ✅');
-renderAdmin();
+      <button class="btn-del" onclick="deleteProduct('${p.docId}')">Delete</button>
+    </div>`).join('');
 }
-        async function deleteProduct(id) {
-            if (!confirm("Delete this product?")) return;
-            await fetch(BACKEND_URL + "/api/products/" + id, { method: "DELETE" });
-            renderAdmin();
-        }
-
-        // ===== SETTINGS =====
-        function loadSettings() {
-            document.getElementById('setWhatsapp').value = localStorage.getItem('shop_whatsapp') || "255712345678";
-            document.getElementById('setTill').value = localStorage.getItem('shop_till') || "123456";
-            document.getElementById('setShopName').value = localStorage.getItem('shop_name') || "SHOP TZ";
-        }
-        function saveSettings() {
-            localStorage.setItem('shop_whatsapp', document.getElementById('setWhatsapp').value);
-            localStorage.setItem('shop_till', document.getElementById('setTill').value);
-            localStorage.setItem('shop_name', document.getElementById('setShopName').value);
-            alert("Settings saved! ✅ Note: Update shop.js BACKEND settings too for all users.");
-        }
-        function changePass() {
-            let np = document.getElementById('newPass').value;
-            if (!np) { alert("Enter new password"); return; }
-            localStorage.setItem('shop_admin_pass', np);
-            alert("Password changed to: " + np);
-            document.getElementById('newPass').value = "";
-        }
-
-        // ===== ORDERS =====
-        function filterOrders(f, btn) {
-            orderFilter = f;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            renderOrders();
-        }
-        async function clearOrders() {
-            if (!confirm("Delete ALL orders? This cannot be undone!")) return;
-            await fetch(BACKEND_URL + "/api/orders", { method: "DELETE" });
-            renderOrders();
-        }
-        async function renderOrders() {
-            try {
-                let res = await fetch(BACKEND_URL + "/api/orders");
-                let orders = await res.json();
-                allOrdersCache = orders;
-                let filtered = orderFilter === "All" ? orders : orders.filter(o => o.status === orderFilter);
-                document.getElementById('orderCount').innerText = orders.length;
-                document.getElementById('totalOrders').innerText = orders.length;
-                document.getElementById('newOrders').innerText = orders.filter(o => o.status === "New").length;
-                let rev = orders.reduce((s, o) => s + (o.total || 0), 0);
-                document.getElementById('totalRevenue').innerText = "TSh " + rev.toLocaleString();
-
-                if (filtered.length === 0) {
-                    document.getElementById('orderList').innerHTML = "<p style='color:#999;text-align:center;padding:20px'>No orders yet.<br>Orders will appear here when customers order.</p>";
-                    return;
-                }
-                document.getElementById('orderList').innerHTML = filtered.map(o => {
-                    let color = o.status === "New" ? "#fff3cd" : o.status === "Confirmed" ? "#d1ecf1" : o.status === "Delivered" ? "#d4edda" : "#f8d7da";
-                    return `
-      <div style="background:${color};padding:14px;border-radius:12px;margin-bottom:12px">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap"><b>${o.id}</b><span style="font-size:12px;color:#666">${o.date}</span></div>
-        <div style="margin-top:8px;font-size:14px;line-height:1.6"><b>Customer:</b> ${o.name} • ${o.phone}<br><b>Location:</b> ${o.location}<br><b>Items:</b> ${o.items}<br><b>Payment:</b> ${o.payment} ${o.mpesaCode && o.mpesaCode !== "-" ? "• Code: <b>" + o.mpesaCode + "</b>" : ""}<br><b>Total:</b> TSh ${(o.total || 0).toLocaleString()} (Items ${(o.subtotal || 0).toLocaleString()} + Delivery ${(o.delivery || 0).toLocaleString()})</div>
-        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
-          <span style="background:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px">Status: ${o.status}</span>
-          <button onclick="changeStatus('${o.id}','Confirmed')" style="padding:6px 12px;border:none;border-radius:999px;background:#007bff;color:white;cursor:pointer">Confirm</button>
-          <button onclick="changeStatus('${o.id}','Delivered')" style="padding:6px 12px;border:none;border-radius:999px;background:#28a745;color:white;cursor:pointer">Delivered ✅</button>
-          <button onclick="deleteOrder('${o.id}')" style="padding:6px 12px;border:none;border-radius:999px;background:#dc3545;color:white;cursor:pointer">Delete</button>
-          <a href="https://wa.me/${(o.phone || '').replace('+', '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${o.name}, your order ${o.id} is ${o.status}. Total TSh ${(o.total || 0).toLocaleString()}. Thank you for shopping with SHOP TZ!`)}" target="_blank" style="padding:6px 12px;border-radius:999px;background:#25D366;color:white;text-decoration:none;font-size:13px">WhatsApp Customer</a>
-        </div>
-      </div>`;
-                }).join('');
-            } catch (e) {
-                document.getElementById('orderList').innerHTML = "<p style='color:red;text-align:center'>Cannot connect to backend. Check BACKEND_URL at top of file.</p>";
-            }
-        }
-        async function changeStatus(id, status) {
-            await fetch(BACKEND_URL + "/api/orders/" + id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
-            renderOrders();
-        }
-        async function deleteOrder(id) {
-            if (!confirm("Delete this order?")) return;
-            await fetch(BACKEND_URL + "/api/orders/" + id, { method: "DELETE" });
-            renderOrders();
-        }
-        function exportOrders() {
-            let orders = allOrdersCache;
-            if (orders.length === 0) { alert("No orders to export"); return; }
-            let csv = "ID,Date,Name,Phone,Location,Items,Total,Payment,MpesaCode,Status\n";
-            orders.forEach(o => {
-                csv += `"${o.id}","${o.date}","${o.name}","${o.phone}","${o.location}","${o.items}",${o.total},"${o.payment}","${o.mpesaCode}","${o.status}"\n`;
-            });
-            let blob = new Blob([csv], { type: 'text/csv' });
-            let a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'orders.csv';
-            a.click();
-        }
-    </script>
+async function addProduct(){
+  let name=document.getElementById('pName').value.trim();
+  let price=Number(document.getElementById('pPrice').value);
+  let old=Number(document.getElementById('pOld').value)||0;
+  let cat=document.getElementById('pCat').value;
+  let img=document.getElementById('pImg').value.trim()||'📦';
+  if(!name||!price) return alert('Fill name and price');
+  await addDoc(collection(db,"products"), {name,price,old,cat,img});
+  alert('Product Added ✅ Firebase');
+  document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pImg').value='';
+}
+async function deleteProduct(docId){
+  if(!confirm("Delete this product?")) return;
+  await deleteDoc(doc(db,"products",docId));
+}
+function loadSettings(){
+  document.getElementById('setWhatsapp').value = localStorage.getItem('shop_whatsapp') || "255712345678";
+  document.getElementById('setTill').value = localStorage.getItem('shop_till') || "123456";
+  document.getElementById('setShopName').value = localStorage.getItem('shop_name') || "SHOP TZ";
+}
+function saveSettings(){
+  localStorage.setItem('shop_whatsapp', document.getElementById('setWhatsapp').value);
+  localStorage.setItem('shop_till', document.getElementById('setTill').value);
+  localStorage.setItem('shop_name', document.getElementById('setShopName').value);
+  alert("Settings saved! ✅");
+}
+function changePass(){
+  let np=document.getElementById('newPass').value;
+  if(!np){ alert("Enter new password"); return; }
+  localStorage.setItem('shop_admin_pass', np);
+  alert("Password changed to: "+np);
+  document.getElementById('newPass').value="";
+}
+function filterOrders(f,btn){
+  orderFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderOrders();
+}
+async function clearOrders(){
+  if(!confirm("Delete ALL orders?")) return;
+  let snap = await getDocs(collection(db,"orders"));
+  for(let d of snap.docs) await deleteDoc(doc(db,"orders",d.id));
+}
+function listenOrders(){
+  onSnapshot(collection(db,"orders"), (snap)=>{
+    allOrdersCache = snap.docs.map(d=>({docId:d.id, id:d.id, ...d.data()}));
+    renderOrders();
+  });
+}
+function renderOrders(){
+  let orders = allOrdersCache;
+  let filtered = orderFilter==="All" ? orders : orders.filter(o=>o.status===orderFilter);
+  document.getElementById('orderCount').innerText = orders.length;
+  document.getElementById('totalOrders').innerText = orders.length;
+  document.getElementById('newOrders').innerText = orders.filter(o=>o.status==="New").length;
+  let rev = orders.reduce((s,o)=>s+(o.total||0),0);
+  document.getElementById('totalRevenue').innerText = "TSh "+rev.toLocaleString();
+  if(filtered.length===0){ document.getElementById('orderList').innerHTML="<p style='color:#999;text-align:center;padding:20px'>No orders yet.</p>"; return; }
+  document.getElementById('orderList').innerHTML = filtered.map(o=>`
+    <div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid #eee">
+      <div style="display:flex;justify-content:space-between"><b>${o.id}</b><span style="font-size:12px;color:#666">${o.date||''}</span></div>
+      <div style="margin-top:8px;font-size:14px;line-height:1.6"><b>Customer:</b> ${o.name||''} • ${o.phone||''}<br><b>Location:</b> ${o.location||''}<br><b>Items:</b> ${o.items||''}<br><b>Total:</b> TSh ${(o.total||0).toLocaleString()}</div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        <span style="background:#eee;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px">Status: ${o.status||'New'}</span>
+        <button onclick="changeStatus('${o.docId}','Confirmed')" style="padding:6px 12px;border:none;border-radius:999px;background:#007bff;color:white;cursor:pointer">Confirm</button>
+        <button onclick="changeStatus('${o.docId}','Delivered')" style="padding:6px 12px;border:none;border-radius:999px;background:#28a745;color:white;cursor:pointer">Delivered ✅</button>
+        <button onclick="deleteOrder('${o.docId}')" style="padding:6px 12px;border:none;border-radius:999px;background:#dc3545;color:white;cursor:pointer">Delete</button>
+      </div>
+    </div>`).join('');
+}
+async function changeStatus(docId,status){ await updateDoc(doc(db,"orders",docId), {status}); }
+async function deleteOrder(docId){ if(!confirm("Delete this order?")) return; await deleteDoc(doc(db,"orders",docId)); }
+function exportOrders(){
+  let orders = allOrdersCache;
+  if(orders.length===0){ alert("No orders to export"); return; }
+  let csv="ID,Date,Name,Phone,Location,Items,Total,Status\n";
+  orders.forEach(o=>{ csv+=`"${o.id}","${o.date||''}","${o.name||''}","${o.phone||''}","${o.location||''}","${o.items||''}",${o.total||0},"${o.status||''}"\n`; });
+  let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='orders.csv'; a.click();
+}
+</script>
 </body>
 
 </html>
