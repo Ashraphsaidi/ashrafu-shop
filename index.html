@@ -266,6 +266,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+window.saveOrderToFirebase = async function(order){ const docRef = await addDoc(collection(db, "orders"), order); return docRef.id; };
 
 // Listen LIVE to Firebase - when Admin adds/deletes, shop updates for EVERYONE
 onSnapshot(collection(db, "products"), (snapshot) => {
