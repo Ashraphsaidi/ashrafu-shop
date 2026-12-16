@@ -204,7 +204,7 @@
   if(!name) return;
   let phone = prompt("Your Phone Number:");
   if(!phone) return;
-  let address = prompt("Your Location / Delivery Address:");
+  let address = prompt("Type your street / area e.g.Mbagala,Temeke:");
 if(!address) return;
 let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
 let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
