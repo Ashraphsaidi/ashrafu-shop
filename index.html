@@ -201,7 +201,7 @@
       items: items, total: total, subtotal: total, delivery: 0,
       payment: "WhatsApp / M-Pesa", mpesaCode: "-", status: "New"
     });
-  } } catch(e){ alert("Save error: " + e.message); }
+  }  catch(e){ alert("Save error: " + e.message); }
   let msg = "Hello! I want to order:%0A";
   cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
   msg += "%0ATotal: " + total + " TZS";
