@@ -226,7 +226,7 @@ try {
   let msg = "Hello! I want to order:%0A";
   cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
   msg += "%0ATotal: " + total + " TZS";
-  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + location;
+  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + address;
   window.open('https://wa.me/' + myPhone + '?text=' + msg, '_blank');
   cart = []; updateCartUI();
   alert("Order placed! We will contact you on WhatsApp");
