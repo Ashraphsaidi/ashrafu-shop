@@ -177,6 +177,7 @@
             alert(name + ' added to cart! ✅');
         }
         function updateCart() {
+  alert("updateCart is running!");
   let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
   let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
   if(subtotal >= 100000) delivery = 0;
