@@ -183,14 +183,33 @@
                 '🛒 Cart: ' + cart.length + ' items - Total: ' + total + ' TZS<br>' + list +
                 '<br><button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
         }
-        function checkout() {
-            if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
-            let total = cart.reduce((sum, item) => sum + item.price, 0);
-            let msg = "Hello! I want to order:%0A";
-            cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
-            msg += "%0ATotal: " + total + " TZS";
-            window.open('https://wa.me/' + myPhone + '?text=' + msg, '_blank');
-        }
+        async function checkout() {
+  if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
+  let name = prompt("Your Name:");
+  if(!name) return;
+  let phone = prompt("Your Phone Number:");
+  if(!phone) return;
+  let location = prompt("Your Location / Delivery Address:");
+  if(!location) return;
+  let total = cart.reduce((sum, item) => sum + item.price, 0);
+  let items = cart.map(i => i.name + " x1").join(", ");
+  try {
+    await window.saveOrderToFirebase({
+      id: "ORD-" + Date.now(),
+      date: new Date().toLocaleString(),
+      name: name, phone: phone, location: location,
+      items: items, total: total, subtotal: total, delivery: 0,
+      payment: "WhatsApp / M-Pesa", mpesaCode: "-", status: "New"
+    });
+  } catch(e){ alert("Order save failed, but opening WhatsApp..."); }
+  let msg = "Hello! I want to order:%0A";
+  cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
+  msg += "%0ATotal: " + total + " TZS";
+  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + location;
+  window.open('https://wa.me/' + myPhone + '?text=' + msg, '_blank');
+  cart = []; updateCartUI();
+  alert("Order placed! We will contact you on WhatsApp");
+}
         function setCat(cat, btn) {
             currentCat = cat;
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
