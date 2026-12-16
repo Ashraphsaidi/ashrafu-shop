@@ -177,12 +177,26 @@
             alert(name + ' added to cart! ✅');
         }
         function updateCart() {
-            let total = cart.reduce((sum, item) => sum + item.price, 0);
-            let list = cart.map(i => i.name + ' - ' + i.price + ' TZS').join('<br>');
-            document.getElementById('cart').innerHTML =
-                '🛒 Cart: ' + cart.length + ' items - Total: ' + total + ' TZS<br>' + list +
-                '<br><button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
-        }
+  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location').value || 5000);
+  if(subtotal >= 100000) delivery = 0;
+  let total = subtotal + delivery;
+
+  let list = cart.map(i => i.name + ' - ' + i.price + ' TZS').join('<br>');
+
+  document.getElementById('cart').innerHTML =
+    '🛒 Cart: ' + cart.length + ' items<br><br>' + list +
+    '<br><br><label>Delivery Location:</label><br>' +
+    '<select id="location" onchange="updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+    '<option value="5000">Dar es Salaam - 5000</option>' +
+    '<option value="10000">Upcountry - 10000</option>' +
+    '<option value="0">Pickup - FREE</option>' +
+    '</select><br>' +
+    'Subtotal: ' + subtotal + ' TZS<br>' +
+    'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
+    '<b>Total: ' + total + ' TZS</b><br><br>' +
+    '<button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
+}
         async function checkout() {
   if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
   let name = prompt("Your Name:");
