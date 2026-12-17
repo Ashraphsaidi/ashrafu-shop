@@ -403,8 +403,8 @@ function renderOrders(){
 async function changeStatus(docId,status){
   alert("Clicked: " + status);
   try{
-    alert("Orders count: " + orders.length);
-    let o = orders.find(x=>x.docId===docId);
+    alert("Orders count: " +allOrdersCache.length);
+    let o =allOrdersCache.find (x=>x.docId===docId);
     alert("Found: " + (o ? o.name + " " + o.phone : "NOT FOUND"));
     if(status==='Confirmed' && o && o.phone){
       let phone = String(o.phone).replace(/\D/g,'');
