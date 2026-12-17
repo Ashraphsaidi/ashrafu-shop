@@ -401,16 +401,18 @@ function renderOrders(){
     </div>`).join('');
 }
 async function changeStatus(docId,status){
-  await updateDoc(doc(db,"orders",docId), {status});
+  let waUrl = null;
   if(status==='Confirmed'){
     let o = orders.find(x=>x.docId===docId);
     if(o && o.phone){
       let phone = String(o.phone).replace(/\D/g,'');
       if(phone.startsWith('0')) phone = '255' + phone.slice(1);
       let msg = "Hello " + o.name + ", your order " + o.id + " is CONFIRMED! ✅ We are preparing it for delivery to " + o.location + ". Total: TSh " + o.total + ". Thank you - Ashrafu Shop";
-      window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
+      waUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
     }
   }
+  if(waUrl) window.open(waUrl, '_blank');
+  await updateDoc(doc(db,"orders",docId), {status});
 }
 async function deleteOrder(docId){ if(!confirm("Delete this order?")) return; await deleteDoc(doc(db,"orders",docId)); }
 function exportOrders(){
