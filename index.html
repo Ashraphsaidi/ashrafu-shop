@@ -191,9 +191,9 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
     '🛒 Cart: ' + cart.length + ' items<br><br>' + list +
     '<br><br><label>Delivery Location:</label><br>' +
     '<select id="location" onchange="updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
-    '<option value="5000">Dar es Salaam - 5000</option>' +
-    '<option value="10000">Upcountry - 10000</option>' +
-    '<option value="0">Pickup - FREE</option>' +
+    '<option value="5000" ' + (selectedDelivery=="5000" ? 'selected' : '') + '>Dar es Salaam - 5000</option>' +
+'<option value="10000" ' + (selectedDelivery=="10000" ? 'selected' : '') + '>Upcountry - 10000</option>' +
+'<option value="0" ' + (selectedDelivery=="0" ? 'selected' : '') + '>Pickup - FREE</option>' +
     '</select><br>' +
     'Subtotal: ' + subtotal + ' TZS<br>' +
     'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
