@@ -208,6 +208,8 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
   if(!phone) return;
   let address = prompt("Type your street / area e.g.Mbagala,Temeke:");
 if(!address) return;
+let mpesaCode = prompt("M-Pesa Transaction Code e.g. QK123ABC (Type CASH if you pay on delivery):");
+if(!mpesaCode) mpesaCode = "CASH";
 let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
 let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
 if(subtotal >= 100000) delivery = 0;
