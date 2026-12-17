@@ -182,7 +182,6 @@ let selectedDelivery = "5000";
 selectedDelivery = saved;
 let delivery = cart.length===0 ? 0 : parseInt(saved);
   let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
   if(subtotal >= 100000) delivery = 0;
   let total = subtotal + delivery;
 
