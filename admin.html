@@ -394,7 +394,7 @@ function renderOrders(){
       <div style="margin-top:8px;font-size:14px;line-height:1.6"><b>Customer:</b> ${o.name||''} • ${o.phone||''}<br><b>Location:</b> ${o.location||''}<br><b>Items:</b> ${o.items||''}<br><b>Total:</b> TSh ${(o.total||0).toLocaleString()}</div>
       <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
         <span style="background:#eee;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px">Status: ${o.status||'New'}</span>
-        <button onclick="changeStatus('${o.docId}','Confirmed')" style="padding:6px 12px;border:none;border-radius:999px;background:#007bff;color:white;cursor:pointer">Confirm</button>
+        onclick="changeStatus('${o.docId}','Confirmed','${o.phone}','${o.name}','${o.id}','${o.location}','${o.total}')" style="padding:6px 12px;border:none;border-radius:999px;background:#007bff;color:white;cursor:pointer">Confirm</button>
         <button onclick="changeStatus('${o.docId}','Delivered')" style="padding:6px 12px;border:none;border-radius:999px;background:#28a745;color:white;cursor:pointer">Delivered ✅</button>
         <button onclick="deleteOrder('${o.docId}')" style="padding:6px 12px;border:none;border-radius:999px;background:#dc3545;color:white;cursor:pointer">Delete</button>
       </div>
