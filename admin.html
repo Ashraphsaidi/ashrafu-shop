@@ -406,7 +406,7 @@ async function changeStatus(docId,status){
     if(o && o.phone){
       let phone = String(o.phone).replace(/\D/g,'');
       if(phone.startsWith('0')) phone = '255' + phone.slice(1);
-      let msg = "Hello " + o.name + ", your order " + o.id + " is CONFIRMED! ✅ We are preparing it for delivery to " + o.location + ". Total: TSh " + o.total + ". Thank you - Ashrafu Shop";
+      let msg = "Hello " + o.name + ", your order " + o.id + " is CONFIRMED! ✅ M-Pesa payment " + (o.mpesaCode || '') + " received. We are preparing it for delivery to " + o.location + ". Total: TSh " + o.total + ". Thank you - Ashrafu Shop";
       window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
     }
   }
