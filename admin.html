@@ -401,23 +401,16 @@ function renderOrders(){
     </div>`).join('');
 }
 async function changeStatus(docId,status){
-  alert("Clicked: " + status);
-  try{
-    alert("Orders count: " +allOrdersCache.length);
-    let o =allOrdersCache.find (x=>x.docId===docId);
-    alert("Found: " + (o ? o.name + " " + o.phone : "NOT FOUND"));
-    if(status==='Confirmed' && o && o.phone){
+  if(status==='Confirmed'){
+    let o = allOrdersCache.find(x=>x.docId===docId);
+    if(o && o.phone){
       let phone = String(o.phone).replace(/\D/g,'');
       if(phone.startsWith('0')) phone = '255' + phone.slice(1);
-      let msg = "Hello " + o.name + ", your order " + o.id + " is CONFIRMED!";
-      let waUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
-      window.open(waUrl, '_blank');
+      let msg = "Hello " + o.name + ", your order " + o.id + " is CONFIRMED! ✅ We are preparing it for delivery to " + o.location + ". Total: TSh " + o.total + ". Thank you - Ashrafu Shop";
+      window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
     }
-    await updateDoc(doc(db,"orders",docId), {status});
-    alert("Saved!");
-  }catch(e){
-    alert("ERROR: " + e.message);
   }
+  await updateDoc(doc(db,"orders",docId), {status});
 }
 async function deleteOrder(docId){ if(!confirm("Delete this order?")) return; await deleteDoc(doc(db,"orders",docId)); }
 function exportOrders(){
