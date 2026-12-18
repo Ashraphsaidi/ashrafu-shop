@@ -341,6 +341,11 @@ shopDiv.innerHTML = `
 <div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px">Kuku - 8000 TZS <button onclick="addFallback('Kuku',8000)">Add</button></div>
 `;
 }
+let cb = document.createElement('button');
+cb.textContent = 'Checkout via WhatsApp';
+cb.style = 'background:#25D366;color:white;padding:15px;font-size:18px;border:none;border-radius:10px;width:90%;margin:10px';
+cb.onclick = doCheckout;
+shopDiv.after(cb);
 </script>
 </body>
 
