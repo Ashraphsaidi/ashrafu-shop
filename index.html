@@ -200,6 +200,10 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
     '<b>Total: ' + total + ' TZS</b><br><br>' +
     '<button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
 }
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  updateCart();
+}
         async function checkout() {
   if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
   let name = prompt("Your Name:");
