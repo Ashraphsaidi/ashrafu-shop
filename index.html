@@ -334,6 +334,16 @@ onSnapshot(collection(db, "products"), (snapshot) => {
 3. Send payment + screenshot<br>
 4. We deliver!
 </div>
+<script>
+let shopDiv = document.getElementById("shop");
+if(shopDiv){
+shopDiv.innerHTML = `
+<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px">Kisu - 28000 TZS <button onclick="alert('Added Kisu')">Add</button></div>
+<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px">Bata - 200000 TZS <button onclick="alert('Added Bata')">Add</button></div>
+<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px">Kuku - 8000 TZS <button onclick="alert('Added Kuku')">Add</button></div>
+`;
+}
+</script>
 </body>
 
 </html>
