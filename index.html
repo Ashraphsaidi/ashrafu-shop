@@ -346,6 +346,11 @@ cb.textContent = 'Checkout via WhatsApp';
 cb.style = 'background:#25D366;color:white;padding:15px;font-size:18px;border:none;border-radius:10px;width:90%;margin:10px';
 cb.onclick = doCheckout;
 shopDiv.after(cb);
+let clearBtn = document.createElement('button');
+clearBtn.textContent = 'Clear Cart';
+clearBtn.style = 'background:#ccc;padding:10px;font-size:16px;border:none;border-radius:10px;width:90%;margin:10px';
+clearBtn.onclick = function(){ localStorage.removeItem('myCart'); alert('Cart cleared!'); location.reload(); };
+shopDiv.after(clearBtn);
 </script>
 </body>
 
