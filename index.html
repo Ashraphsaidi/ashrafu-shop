@@ -185,7 +185,7 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
   if(subtotal >= 100000) delivery = 0;
   let total = subtotal + delivery;
 
-  let list = cart.map(i => i.name + ' - ' + i.price + ' TZS').join('<br>');
+  let list = cart.map((i,idx) => i.name + ' - ' + i.price + ' TZS ' + '<button onclick="removeFromCart('+idx+')">❌</button>').join('<br>')
 
   document.getElementById('cart').innerHTML =
     '🛒 Cart: ' + cart.length + ' items<br><br>' + list +
