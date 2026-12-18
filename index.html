@@ -176,8 +176,14 @@ Pay easily with <b style="color:#00c853;">M-Pesa to 0723258687 - Ashraph Saidi I
     <div class="cart-bar" id="cart">🛒 Cart: 0 items - Total: 0 TZS</div>
     <div id="shop">Loading...</div>
     <script>
+let allProducts = [
+  {name:"T-Shirt", price:15000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=T-Shirt"},
+  {name:"Sneakers", price:35000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=Sneakers"},
+  {name:"Smartphone", price:150000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Smartphone"},
+  {name:"Smart Watch", price:45000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Smart+Watch"},
+  {name:"Headphones", price:25000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Headphones"}
+];
 showProducts(allProducts);
-        let allProduct = [];
         let cart = [];
         let currentCat = 'All';
         let myPhone = "255715146945";
