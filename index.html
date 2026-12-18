@@ -175,7 +175,9 @@ Pay easily with <b style="color:#00c853;">M-Pesa to 0723258687 - Ashraph Saidi I
     </div>
     <div class="cart-bar" id="cart">🛒 Cart: 0 items - Total: 0 TZS</div>
     <div id="shop">Loading...</div>
-    <script>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 showProducts(allProducts);
 let allProducts = [
   {name:"T-Shirt", price:15000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=T-Shirt"},
@@ -298,10 +300,7 @@ try {
 {name:'Football',price:40000,old:50000,img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500',cat:'Sports',disc:'20% OFF'},
 {name:'Headphones',price:75000,old:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',cat:'Electronics',disc:'21% OFF'}
 ];
-    </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, onSnapshot,addDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    
 
 const firebaseConfig = {
   apiKey: "AIzaSyDSVAUzc_PhAjYIz33d3IeVLOYDqkANyhk",
