@@ -175,10 +175,11 @@ Pay easily with <b style="color:#00c853;">M-Pesa to 0723258687 - Ashraph Saidi I
     </div>
     <div class="cart-bar" id="cart">🛒 Cart: 0 items - Total: 0 TZS</div>
     <div id="shop">Loading...</div>
+
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-showProducts(allProducts);
+
 let allProducts = [
   {name:"T-Shirt", price:15000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=T-Shirt"},
   {name:"Sneakers", price:35000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=Sneakers"},
@@ -186,6 +187,7 @@ let allProducts = [
   {name:"Smart Watch", price:45000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Smart+Watch"},
   {name:"Headphones", price:25000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Headphones"}
 ];
+showProducts(allProducts);
         let cart = [];
         let currentCat = 'All';
         let myPhone = "255715146945";
