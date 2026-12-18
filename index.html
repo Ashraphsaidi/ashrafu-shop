@@ -318,8 +318,8 @@ function addFallback(name, price){
   let c = JSON.parse(localStorage.getItem('myCart') || '[]');
   c.push({name:name, price:price, qty:1});
   localStorage.setItem('myCart', JSON.stringify(c));
-  let cc = document.getElementById('cartCount');
-  if(cc) cc.textContent = c.length;
+  let total = c.reduce((s,x)=>s + x.price*x.qty, 0);
+document.querySelectorAll('div').forEach(d=>{ if(d.textContent.includes('Cart:')) d.textContent = 'Cart: ' + c.length + ' items - Total: ' + total + ' TZS'; });
   alert(name + ' added to cart! Cart now: ' + c.length);
 }
 let shopDiv = document.getElementById("shop");
