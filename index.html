@@ -325,7 +325,7 @@ document.querySelectorAll('div').forEach(d=>{ if(d.textContent.includes('Cart:')
 function doCheckout(){
   let c = JSON.parse(localStorage.getItem('myCart') || '[]');
   if(c.length==0){ alert('Cart is empty!'); return; }
-  let msg = 'Hello Ashrafu Shop! I want to order: ';
+  let msg = 'Hello Ashrafu Shop! I want to order: '; let total = 0;
   c.forEach(x=>{ msg += '- ' + x.name + ' x' + x.qty + ' = ' + (x.price*x.qty) + ' TZS'; total += x.price*x.qty; });
   msg += 'Total: ' + total + ' TZS';
   window.open('https://wa.me/255715146945?text=' + encodeURIComponent(msg), '_blank');
