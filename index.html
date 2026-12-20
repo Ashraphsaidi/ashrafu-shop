@@ -372,16 +372,6 @@ function addFallback(name, price){
 document.querySelectorAll('div').forEach(d=>{ if(d.textContent.includes('Cart:')) d.textContent = 'Cart: ' + c.length + ' items - Total: ' + total + ' TZS'; });
   alert(name + ' added to cart! Cart now: ' + c.length);
 }
-function doCheckout(){
-  let c = JSON.parse(localStorage.getItem('myCart') || '[]');
-  if(c.length==0){ alert('Cart is empty!'); return; }
-  let msg = 'Hello Ashrafu Shop! I want to order: '; let total = 0;
-  c.forEach(x=>{ msg += '- ' + x.name + ' x' + x.qty + ' = ' + (x.price*x.qty) + ' TZS'; total += x.price*x.qty; });
-  msg += 'Total: ' + total + ' TZS';
-  window.open('https://wa.me/255715146945?text=' + encodeURIComponent(msg), '_blank');
-}
-let btns = document.querySelectorAll('button');
-btns.forEach(b=>{ if(b.textContent.includes('Checkout')) b.onclick = doCheckout; });
 let shopDiv = document.getElementById("shop");
 if(shopDiv){
 shopDiv.innerHTML = shopDiv.innerHTML = `
