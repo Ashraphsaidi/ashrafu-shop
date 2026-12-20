@@ -56,13 +56,15 @@
 }
 
 .cart-bar {
-  top: 185;
-  z-index: 999;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
   background: white;
-  margin: 0 20px;
+  margin: 0;
   padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 5px #ddd;
+  box-shadow: 0 -2px 10px #aaa;
 }
 
         .cat-btn {
@@ -181,10 +183,10 @@ button{cursor:pointer}
         <button class="cat-btn active" onclick="setCat('All',this)">All</button>
         <button class="cat-btn" onclick="setCat('Fashion',this)">👕 Fashion</button>
         <button class="cat-btn" onclick="setCat('Electronics',this)">📱 Electronics</button>
-    </div>
+    </div> </div>
     <div class="cart-bar" id="cart">🛒 Cart: 0 items - Total: 0 TZS</div>
     <div id="shop">Loading...</div>
-</div>
+
 
     <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
