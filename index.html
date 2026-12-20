@@ -368,7 +368,7 @@ onSnapshot(collection(db, "products"), (snapshot) => {
 3. Send payment + screenshot<br>
 4. We deliver!
 </div>
-<script>
+//*<script>
 function addFallback(name, price){
   let c = JSON.parse(localStorage.getItem('myCart') || '[]');
   c.push({name:name, price:price, qty:1});
@@ -396,7 +396,7 @@ clearBtn.textContent = 'Clear Cart';
 clearBtn.style = 'background:#ccc;padding:10px;font-size:16px;border:none;border-radius:10px;width:90%;margin:10px';
 clearBtn.onclick = function(){ localStorage.removeItem('myCart'); alert('Cart cleared!'); location.reload(); };
 shopDiv.after(clearBtn);
-</script>
+</script>*/
 </body>
 
 </html>
