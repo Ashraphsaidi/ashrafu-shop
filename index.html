@@ -185,10 +185,11 @@ button{cursor:pointer}
         <button class="cat-btn" onclick="setCat('Fashion',this)">👕 Fashion</button>
         <button class="cat-btn" onclick="setCat('Electronics',this)">📱 Electronics</button>
     </div> </div>
-    <div class="cart-bar">
-  <span id="cartText">Cart: 0 items - Total: 0 TZS</span>
-  <button onclick="clearCart()" style="background:#ff4444;color:white;border:none;padding:8px 10px;border-radius:8px;">Clear</button>
-  <button onclick="checkout()" style="background:#25D366;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;">Checkout</button>
+    <div id="cart"></div>
+<div class="cart-bar">
+  <span id="cartText">Cart: 0 items...</span>
+  <button onclick="clearCart()">Clear</button>
+  <button onclick="checkout()">Checkout</button>
 </div>
     <div id="shop">Loading...</div>
 
