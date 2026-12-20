@@ -225,13 +225,18 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
   let list = cart.map((i,idx) => i.name + ' - ' + i.price + ' TZS ' + '  '<button onclick="removeFromCart('+idx+')" style="background:red;color:white;border:none;padding:4px 8px;border-radius:5px;font-size:14px;margin-left:8px;cursor:pointer;">❌ Delete</button>'.join('<br>')
 
   document.getElementById('cart').innerHTML =
-    '🛒 Cart: ' + cart.length + ' items<br><br>' + list +
-    '<br><br><label>Delivery Location:</label><br>' +
-    '<select id="location" onchange="updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
-    '<option value="5000" ' + (selectedDelivery=="5000" ? 'selected' : '') + '>Dar es Salaam - 5000</option>' +
-'<option value="10000" ' + (selectedDelivery=="10000" ? 'selected' : '') + '>Upcountry - 10000</option>' +
-'<option value="0" ' + (selectedDelivery=="0" ? 'selected' : '') + '>Pickup - FREE</option>' +
-    '</select><br>' +
+    '🛒 Cart: ' + cart.length + ' items
+   '<br><br><label>Delivery Area:</label><br>' +
+'<select id="location" onchange="updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+'<option value="5000-Mbagala" ' + (selectedDelivery=="5000-Mbagala" ? 'selected' : '') + '>Mbagala / Temeke - 5000</option>' +
+'<option value="5000-Ilala" ' + (selectedDelivery=="5000-Ilala" ? 'selected' : '') + '>Ilala / Kariakoo - 5000</option>' +
+'<option value="7000-Kinondoni" ' + (selectedDelivery=="7000-Kinondoni" ? 'selected' : '') + '>Kinondoni / Msasani - 7000</option>' +
+'<option value="7000-Ubungo" ' + (selectedDelivery=="7000-Ubungo" ? 'selected' : '') + '>Ubungo / Sinza - 7000</option>' +
+'<option value="10000-Kigamboni" ' + (selectedDelivery=="10000-Kigamboni" ? 'selected' : '') + '>Kigamboni - 10000</option>' +
+'<option value="10000-Mbezi" ' + (selectedDelivery=="10000-Mbezi" ? 'selected' : '') + '>Mbezi / Tegeta - 10000</option>' +
+'<option value="15000-Upcountry" ' + (selectedDelivery=="15000-Upcountry" ? 'selected' : '') + '>Outside Dar - Mkoa / Bus - 15000</option>' +
+'<option value="0-Pickup" ' + (selectedDelivery=="0-Pickup" ? 'selected' : '') + '>Pickup - FREE</option>' +
+'</select><br>' +
     'Subtotal: ' + subtotal + ' TZS<br>' +
     'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
     '<b>Total: ' + total + ' TZS</b><br><br>' +
@@ -247,34 +252,42 @@ function removeFromCart(idx){
   if(!name) return;
   let phone = prompt("Your Phone Number:");
   if(!phone) return;
-  let address = prompt("Type your street / area e.g.Mbagala,Temeke:");
-if(!address) return;
-let mpesaCode = prompt("M-Pesa Transaction Code e.g. QK123ABC (Type CASH if you pay on delivery):");
-if(!mpesaCode) mpesaCode = "CASH";
-let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-let delivery = cart.length===0 ? 0 : parseInt(document.getElementById('location')?.value || 5000);
-if(subtotal >= 100000) delivery = 0;
-let total = subtotal + delivery;
-let items = cart.map(i => i.name + " x1").join(", ");
-try {
-  await window.saveOrderToFirebase({
-    id: "ORD-" + Date.now(),
-    date: new Date().toLocaleString(),
-    name: name, phone: phone,
-    location: address,
-    items: items, total: total,
-    subtotal: subtotal, delivery: delivery,
-    payment: "WhatsApp / M-Pesa",
-    mpesaCode: mpesaCode,
-    status: "New"
-  });
-  }  catch(e){ alert("Save error: " + e.message); }
+  let address = prompt("Type your street / house e.g. Mbagala Rangi Tatu, Nyumba No 5:");
+  if(!address) return;
+
+  let locSelect = document.getElementById('location');
+  let delivery = locSelect ? parseInt(locSelect.value) : 5000;
+  let areaName = locSelect ? locSelect.options[locSelect.selectedIndex].text : "Mbagala / Temeke";
+  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  if(subtotal >= 100000 && delivery !== 15000) delivery = 0;
+  let total = subtotal + delivery;
+
+  let mpesaCode = prompt("Pay " + total + " TZS (Items + Delivery) to M-Pesa 0723258680, then enter M-Pesa Code (or type CASH if pay on delivery):");
+  if(!mpesaCode) mpesaCode = "CASH";
+
+  let items = cart.map(i => i.name + " x1").join(", ");
+  try {
+    await window.saveOrderToFirebase({
+      id: "ORD-" + Date.now(),
+      date: new Date().toLocaleString(),
+      name: name, phone: phone,
+      location: areaName + " - " + address,
+      items: items, total: total,
+      subtotal: subtotal, delivery: delivery,
+      payment: "WhatsApp / M-Pesa",
+      mpesaCode: mpesaCode,
+      status: "New"
+    });
+  } catch(e){}
+
   let msg = "Hello! I want to order:%0A";
   cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
+  msg += "%0ASubtotal: " + subtotal + " TZS";
+  msg += "%0ADelivery (" + areaName + "): " + delivery + " TZS";
   msg += "%0ATotal: " + total + " TZS";
-  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + address + "%0AM-Pesa Code: " + mpesaCode;
-  window.open('https://wa.me/' + myPhone + '?text=' + msg, '_blank');
-  cart = []; updateCartUI();
+  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + areaName + " - " + address + "%0AM-Pesa Code: " + mpesaCode;
+  window.open('https://wa.me/255715146945?text=' + msg, '_blank');
+  cart = []; update_CartUI();
   alert("Order placed! We will contact you on WhatsApp");
 }
         function setCat(cat, btn) {
