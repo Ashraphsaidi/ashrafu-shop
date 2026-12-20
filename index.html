@@ -287,7 +287,7 @@ function removeFromCart(idx){
   msg += "%0ATotal: " + total + " TZS";
   msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + areaName + " - " + address + "%0AM-Pesa Code: " + mpesaCode;
   window.open('https://wa.me/255715146945?text=' + msg, '_blank');
-  cart = []; update_CartUI();
+  cart = []; updateCart();
   alert("Order placed! We will contact you on WhatsApp");
 }
         function setCat(cat, btn) {
