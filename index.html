@@ -245,7 +245,7 @@ let delivery = cart.length===0 ? 0 : parseInt(saved);
     'Subtotal: ' + subtotal + ' TZS<br>' +
     'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
     '<b>Total: ' + total + ' TZS</b><br><br>' +
-    '<button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';document.getElementById('cartBar').innerHTML = 'Cart: ' + cart.length + ' items - Total: ' + total + ' TZS <button onclick="clearCart()" style="background:#ff4444;color:white;border:none;padding:8px 10px;border-radius:8px;">Clear</button> <button onclick="checkout()" style="background:#25D366;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;">Checkout</button>';
+    '<button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
 }
 function removeFromCart(idx){
   cart.splice(idx,1);
