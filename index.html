@@ -1,342 +1,181 @@
 <!DOCTYPE html>
 <html>
-
 <head>
 <meta name="google-site-verification" content="xHwgZMgzyfr4OkTQGWhRFEBlzz71DalVLeSZ9fOFAQM" />
 <meta name="google-site-verification" content="trlCVg52TNtk1OcvrfPD0dJMVS7dhGogEAzskR27zQc" />
-    <title>Ashrafu shop - online shop Dar es Salaam</title>
+<title>Ashrafu shop - online shop Dar es Salaam</title>
 <meta name="description" content="Ashrafu Shop - Best online shop in Dar es Salaam, Tanzania. Buy T-Shirts, Phones, Shoes. Order on WhatsApp 0715146945 and pay with M-Pesa 0723258687.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box
-        }
-
-        body {
-            font-family: Arial;
-            background: #f5f5f5
-        }
-        .sticky-top {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #f5f5f5;
-}
-
-        .header {
-            background: #FF6A00;
-            color: white;
-            padding: 15px 20px;
-            top: 0;
-            z-index: 1000
-        }
-
-        .header h1 {
-            font-size: 24px;
-            margin-bottom: 10px
-        }
-
-        .search {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px
-        }
-         .categories {
-  top: 125px;
-  z-index: 998;
-  background: #f5f5f5;
-  padding: 15px 20px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap
-}
-
-.cart-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1001;
-  background: white;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-        .cat-btn {
-            background: white;
-            border: 1px solid #ddd;
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer
-        }
-
-        .cat-btn.active {
-            background: #FF6A00;
-            color: white;
-            border-color: #FF6A00
-        }
-
-    
-
-        #checkout {
-            background: #25D366;
-            color: white;
-            padding: 12px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 10px
-        }
-
-        .shop {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
-            padding: 20px
-        }
-
-        .card {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 2px 5px #ddd
-        }
-
-        .card:hover {
-            box-shadow: 0 5px 15px #ccc;
-            transform: translateY(-3px)
-        }
-
-        .price {
-            color: #FF6A00;
-            font-weight: bold;
-            font-size: 18px;
-            margin: 8px 0
-        }
-
-        .old {
-            color: #999;
-            font-size: 13px;
-            text-decoration: line-through
-        }
-
-        .add-btn {
-            background: #FF6A00;
-            color: white;
-            padding: 10px;
-            width: 100%;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold
-        }
-
-        .add-btn:hover {
-            background: #e55a00
-        }
-
-        .discount {
-            background: #FF6A00;
-            color: white;
-            font-size: 12px;
-            padding: 3px 8px;
-            border-radius: 5px
-        }
-       .products {
-          padding:20px;
-          padding-top:10px;
-    </style>
 <style>
-body{max-width:1100px;margin:0 auto}
-#shop{grid-template-columns:1fr 1fr!important}
-h1{font-size:22px!important}
-img{max-width:100%}
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
-h1{text-align:center;color:#0a7a42;font-size:22px!important}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#f5f5f5;max-width:1100px;margin:0 auto;padding:10px;padding-bottom:90px}
+.header{background:#FF6A00;color:white;padding:15px 20px;border-radius:10px;position:sticky;top:0;z-index:1000}
+.header h1{font-size:22px;margin-bottom:10px;text-align:center}
+.search{width:100%;padding:12px;border:none;border-radius:5px;font-size:16px}
+.categories{padding:15px 5px;display:flex;gap:10px;flex-wrap:wrap}
+.cat-btn{background:white;border:1px solid #ddd;padding:8px 15px;border-radius:20px;cursor:pointer}
+.cat-btn.active{background:#FF6A00;color:white;border-color:#FF6A00}
 #shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#shop div{background:white!important;border:none!important;border-radius:15px!important;box-shadow:0 2px 8px rgba(0,0,0,0.1);overflow:hidden}
-#shop img{height:150px;object-fit:contain;background:white}
-#shop button{background:#25D366;color:white;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;width:100%;margin-top:8px}
-button{cursor:pointer}
-
+.card{background:white;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+.price{color:#FF6A00;font-weight:bold;font-size:18px;margin:8px 0}
+.old{color:#999;font-size:13px;text-decoration:line-through}
+.add-btn{background:#FF6A00;color:white;padding:10px;width:100%;border:none;border-radius:20px;cursor:pointer;font-weight:bold}
+#cart{background:white;padding:15px;margin:10px 0;border-radius:10px;border:2px solid #ff6b00}
+#stickyButtons{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;padding:10px;display:flex;gap:10px;justify-content:center;z-index:9999}
+#stickyButtons button{border:none;padding:12px 20px;border-radius:8px;font-weight:bold;color:white;cursor:pointer}
 </style>
 </head>
-
 <body>
-<div class = "sticky-top">
-    <div class="header">
-        <h1>🛍️ Ashrafu Shop - Dar es Salaam</h1>
 
-        <input class="search" id="search" placeholder="🔍 Search for products... T-Shirt, Phone, Watch..."
-            oninput="filterProducts()">
-    </div>
-
-    <div class="categories">
-        <button class="cat-btn active" onclick="setCat('All',this)">All</button>
-        <button class="cat-btn" onclick="setCat('Fashion',this)">👕 Fashion</button>
-        <button class="cat-btn" onclick="setCat('Electronics',this)">📱 Electronics</button>
-    </div> </div>
-    <div id="cart" style="background:white; color:black; padding:15px; margin:10px; border-radius:10px; border:2px solid #ff6b00;"></div></div>
-<div class="cart-bar"id="cartBar">
-  <span id="cartText">Cart: 0 items...</span>
+<div class="header">
+<h1>🛍️ Ashrafu Shop - Dar es Salaam</h1>
+<input class="search" id="search" placeholder="🔍 Search for products..." oninput="filterProducts()">
 </div>
 
-<div id="stickyButtons" style="position:fixed; bottom:0; left:0; right:0; background:#1a1a1a; padding:10px; display:flex; gap:10px; justify-content:center; z-index:9999;">
-  <button onclick="clearCart()" style="background:#ff4444;color:white;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;">Clear</button>
-  <button onclick="checkout()" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;">Checkout</button>
+<div class="categories">
+<button class="cat-btn active" onclick="setCat('All',this)">All</button>
+<button class="cat-btn" onclick="setCat('Fashion',this)">👕 Fashion</button>
+<button class="cat-btn" onclick="setCat('Electronics',this)">📱 Electronics</button>
+<button class="cat-btn" onclick="setCat('Home',this)">🏠 Home</button>
+<button class="cat-btn" onclick="setCat('Beauty',this)">💄 Beauty</button>
+<button class="cat-btn" onclick="setCat('Sports',this)">⚽ Sports</button>
 </div>
-    <div id="shop">Loading...</div>
 
+<div id="cart">🛒 Cart: 0 items</div>
 
-    <script type="module">
+<div id="shop">Loading...</div>
+
+<div style="background:#ffeef0;padding:15px;text-align:center;font-weight:bold;margin:20px 0;border-radius:10px;">
+💰 HOW TO PAY - LIPA NA M-PESA<br>
+1. Order on WhatsApp<br>
+2. We will send you M-Pesa details<br>
+3. Send payment + screenshot<br>
+4. We deliver!
+</div>
+
+<div id="stickyButtons">
+<button onclick="clearCart()" style="background:#ff4444;">Clear</button>
+<button onclick="checkout()" style="background:#25D366;">Checkout</button>
+</div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-let allProducts = [
-  {name:"T-Shirt", price:15000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=T-Shirt"},
-  {name:"Sneakers", price:35000, category:"Fashion", img:"https://via.placeholder.com/300x200?text=Sneakers"},
-  {name:"Smartphone", price:150000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Smartphone"},
-  {name:"Smart Watch", price:45000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Smart+Watch"},
-  {name:"Headphones", price:25000, category:"Electronics", img:"https://via.placeholder.com/300x200?text=Headphones"}
+const defaultProducts = [
+{name:'Classic T-Shirt',price:25000,old:35000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500',cat:'Fashion'},
+{name:'Smart Watch',price:120000,old:150000,img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500',cat:'Electronics'},
+{name:'Sofa Set',price:850000,old:950000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500',cat:'Home'},
+{name:'Face Cream',price:35000,old:45000,img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500',cat:'Beauty'},
+{name:'Football',price:40000,old:50000,img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500',cat:'Sports'},
+{name:'Headphones',price:75000,old:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',cat:'Electronics'}
 ];
-showProducts(allProducts);
-        let cart = [];
-        let currentCat = 'All';
-        let myPhone = "255715146945";
 
-        function addToCart(name, price) {
-            cart.push({ name: name, price: price });
-            updateCart();
-            alert(name + ' added to cart! ✅');
-        }
+let allProducts = defaultProducts;
+let cart = [];
+let currentCat = 'All';
 let selectedDelivery = "5000";
-        function updateCart() {
-  let saved = document.getElementById('location')?.value || selectedDelivery;
-selectedDelivery = saved;
-let delivery = cart.length===0 ? 0 : parseInt(saved);
-  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  if(subtotal >= 100000) delivery = 0;
-  let total = subtotal + delivery;
 
-  let list = cart.map((i,idx) => i.name + ' - ' + i.price + ' TZS ' + '  '<button onclick="removeFromCart('+idx+')" style="background:red;color:white;border:none;padding:4px 8px;border-radius:5px;font-size:14px;margin-left:8px;cursor:pointer;">❌ Delete</button>'.join('<br>')
-
-  document.getElementById('cart').innerHTML =
-    '🛒 Cart: ' + cart.length + ' items
-   '<br><br><label>Delivery Area:</label><br>' +
-'<select id="location" onchange="updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
-'<option value="5000-Mbagala" ' + (selectedDelivery=="5000-Mbagala" ? 'selected' : '') + '>Mbagala / Temeke - 5000</option>' +
-'<option value="5000-Ilala" ' + (selectedDelivery=="5000-Ilala" ? 'selected' : '') + '>Ilala / Kariakoo - 5000</option>' +
-'<option value="7000-Kinondoni" ' + (selectedDelivery=="7000-Kinondoni" ? 'selected' : '') + '>Kinondoni / Msasani - 7000</option>' +
-'<option value="7000-Ubungo" ' + (selectedDelivery=="7000-Ubungo" ? 'selected' : '') + '>Ubungo / Sinza - 7000</option>' +
-'<option value="10000-Kigamboni" ' + (selectedDelivery=="10000-Kigamboni" ? 'selected' : '') + '>Kigamboni - 10000</option>' +
-'<option value="10000-Mbezi" ' + (selectedDelivery=="10000-Mbezi" ? 'selected' : '') + '>Mbezi / Tegeta - 10000</option>' +
-'<option value="15000-Upcountry" ' + (selectedDelivery=="15000-Upcountry" ? 'selected' : '') + '>Outside Dar - Mkoa / Bus - 15000</option>' +
-'<option value="0-Pickup" ' + (selectedDelivery=="0-Pickup" ? 'selected' : '') + '>Pickup - FREE</option>' +
-'</select><br>' +
-    'Subtotal: ' + subtotal + ' TZS<br>' +
-    'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
-    '<b>Total: ' + total + ' TZS</b><br><br>' +
-    '<button id="checkout" onclick="checkout()">✅ Checkout via WhatsApp</button>';
+window.addToCart = function(name, price){
+  cart.push({name:name, price:price});
+  updateCart();
+  alert(name + ' added to cart! ✅');
 }
-function removeFromCart(idx){
+
+window.clearCart = function(){
+  cart = [];
+  updateCart();
+}
+
+window.removeFromCart = function(idx){
   cart.splice(idx,1);
   updateCart();
 }
-        async function checkout() {
-  if (cart.length === 0) { alert('Cart is empty! Add something first'); return; }
-  let name = prompt("Your Name:");
-  if(!name) return;
-  let phone = prompt("Your Phone Number:");
-  if(!phone) return;
-  let address = prompt("Type your street / house e.g. Mbagala Rangi Tatu, Nyumba No 5:");
-  if(!address) return;
 
+function updateCart(){
+  let delivery = cart.length===0 ? 0 : parseInt(selectedDelivery);
+  let subtotal = cart.reduce((s,i)=>s+i.price,0);
+  if(subtotal >= 100000) delivery = 0;
+  let total = subtotal + delivery;
+  let list = cart.map((i,idx)=> i.name + ' - ' + i.price + ' TZS <button onclick="removeFromCart('+idx+')" style="background:red;color:white;border:none;padding:4px 8px;border-radius:5px;margin-left:8px;cursor:pointer;">❌</button>').join('<br>');
+
+  document.getElementById('cart').innerHTML =
+    '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
+    '<label>Delivery Area:</label><br>' +
+    '<select id="location" onchange="selectedDelivery=this.value.split(\'-\')[0];updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+    '<option value="5000-Mbagala">Mbagala / Temeke - 5000</option>' +
+    '<option value="5000-Ilala">Ilala / Kariakoo - 5000</option>' +
+    '<option value="7000-Kinondoni">Kinondoni / Msasani - 7000</option>' +
+    '<option value="7000-Ubungo">Ubungo / Sinza - 7000</option>' +
+    '<option value="10000-Kigamboni">Kigamboni - 10000</option>' +
+    '<option value="10000-Mbezi">Mbezi / Tegeta - 10000</option>' +
+    '<option value="15000-Upcountry">Outside Dar - Mkoa / Bus - 15000</option>' +
+    '<option value="0-Pickup">Pickup - FREE</option>' +
+    '</select><br>' +
+    'Subtotal: ' + subtotal + ' TZS<br>' +
+    'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
+    '<b>Total: ' + total + ' TZS</b>';
+  // keep selected value
+  let sel = document.getElementById('location');
+  if(sel) sel.value = selectedDelivery + '-' + sel.options[sel.selectedIndex]?.text.split(' - ')[0] || sel.value;
+}
+
+window.checkout = async function(){
+  if(cart.length===0){ alert('Cart is empty! Add something first'); return; }
+  let name = prompt("Your Name:"); if(!name) return;
+  let phone = prompt("Your Phone Number:"); if(!phone) return;
+  let address = prompt("Type your street / house e.g. Mbagala Rangi Tatu, Nyumba No 5:"); if(!address) return;
   let locSelect = document.getElementById('location');
   let delivery = locSelect ? parseInt(locSelect.value) : 5000;
-  let areaName = locSelect ? locSelect.options[locSelect.selectedIndex].text : "Mbagala / Temeke";
-  let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  let areaName = locSelect ? locSelect.options[locSelect.selectedIndex].text : "Mbagala";
+  let subtotal = cart.reduce((s,i)=>s+i.price,0);
   if(subtotal >= 100000 && delivery !== 15000) delivery = 0;
   let total = subtotal + delivery;
-
-  let mpesaCode = prompt("Pay " + total + " TZS (Items + Delivery) to M-Pesa 0723258680, then enter M-Pesa Code (or type CASH if pay on delivery):");
+  let mpesaCode = prompt("Pay " + total + " TZS to M-Pesa 0723258680, then enter M-Pesa Code (or type CASH):");
   if(!mpesaCode) mpesaCode = "CASH";
-
-  let items = cart.map(i => i.name + " x1").join(", ");
-  try {
-    await window.saveOrderToFirebase({
-      id: "ORD-" + Date.now(),
-      date: new Date().toLocaleString(),
-      name: name, phone: phone,
-      location: areaName + " - " + address,
-      items: items, total: total,
-      subtotal: subtotal, delivery: delivery,
-      payment: "WhatsApp / M-Pesa",
-      mpesaCode: mpesaCode,
-      status: "New"
-    });
-  } catch(e){}
-
+  let items = cart.map(i=>i.name+" x1").join(", ");
+  try{
+    await window.saveOrderToFirebase({id:"ORD-"+Date.now(),date:new Date().toLocaleString(),name:name,phone:phone,location:areaName+" - "+address,items:items,total:total,subtotal:subtotal,delivery:delivery,payment:"WhatsApp / M-Pesa",mpesaCode:mpesaCode,status:"New"});
+  }catch(e){}
   let msg = "Hello! I want to order:%0A";
-  cart.forEach(i => { msg += "- " + i.name + " - " + i.price + " TZS%0A"; });
-  msg += "%0ASubtotal: " + subtotal + " TZS";
-  msg += "%0ADelivery (" + areaName + "): " + delivery + " TZS";
-  msg += "%0ATotal: " + total + " TZS";
-  msg += "%0AName: " + name + "%0APhone: " + phone + "%0ALocation: " + areaName + " - " + address + "%0AM-Pesa Code: " + mpesaCode;
-  window.open('https://wa.me/255715146945?text=' + msg, '_blank');
-  cart = []; updateCart();
+  cart.forEach(i=>{ msg += "- "+i.name+" - "+i.price+" TZS%0A"; });
+  msg += "%0ASubtotal: "+subtotal+" TZS%0ADelivery ("+areaName+"): "+delivery+" TZS%0ATotal: "+total+" TZS%0AName: "+name+"%0APhone: "+phone+"%0ALocation: "+areaName+" - "+address+"%0AM-Pesa Code: "+mpesaCode;
+  window.open('https://wa.me/255715146945?text='+msg,'_blank');
+  cart=[]; updateCart();
   alert("Order placed! We will contact you on WhatsApp");
 }
-        function setCat(cat, btn) {
-            currentCat = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            filterProducts();
-        }
-        function filterProducts() {
-            let q = document.getElementById('search').value.toLowerCase();
-            let filtered = allProducts.filter(p => {
-                let matchSearch = p.name.toLowerCase().includes(q);
-                let matchCat = currentCat === 'All' || p.cat === currentCat;
-                return matchSearch && matchCat;
-            });
-            showProducts(filtered);
-        }
-        function showProducts(products) {
-            if (products.length === 0) {
-                document.getElementById('shop').innerHTML = '<p style="padding:20px">No products found 😢</p>';
-                return;
-            }
-            document.getElementById('shop').innerHTML = products.map(p => {
-                let disc = Math.round((1 - p.price / p.old) * 100);
-                return `<div class="card">
-      <div><span class="discount">-${disc}%</span></div>
-      <img src="${p.img}" style="width:100%;height:180px;object-fit:cover;border-radius:10px">
+
+window.setCat = function(cat, btn){
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterProducts();
+}
+window.filterProducts = function(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let filtered = allProducts.filter(p=>{
+    let matchSearch = p.name.toLowerCase().includes(q);
+    let matchCat = currentCat==='All' || p.cat===currentCat;
+    return matchSearch && matchCat;
+  });
+  showProducts(filtered);
+}
+function showProducts(products){
+  if(products.length===0){ document.getElementById('shop').innerHTML='<p style="padding:20px">No products found 😢</p>'; return; }
+  document.getElementById('shop').innerHTML = products.map(p=>{
+    let disc = p.old ? Math.round((1 - p.price/p.old)*100) : 0;
+    return `<div class="card">
+      <div><span style="background:#FF6A00;color:white;font-size:12px;padding:3px 8px;border-radius:5px">-${disc}%</span></div>
+      <img src="${p.img}">
       <h3>${p.name}</h3>
-      <p style="color:#999;font-size:13px">${p.cat}</p>
+      <p style="color:#999;font-size:13px">${p.cat||''}</p>
       <div class="price">${p.price.toLocaleString()} TZS</div>
-      <div class="old">${p.old.toLocaleString()} TZS</div>
+      <div class="old">${p.old ? p.old.toLocaleString()+' TZS' : ''}</div>
       <button class="add-btn" onclick="addToCart('${p.name}', ${p.price})">ADD TO CART</button>
     </div>`;
-            }).join('');
-        }
-        const defaultProducts = [
-{name:'Classic T-Shirt',price:25000,old:35000,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500',cat:'Fashion',disc:'20% OFF'},
-{name:'Smart Watch',price:120000,old:150000,img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500',cat:'Electronics',disc:'20% OFF'},
-{name:'Sofa Set',price:850000,old:950000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500',cat:'Home',disc:'11% OFF'},
-{name:'Face Cream',price:35000,old:45000,img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500',cat:'Beauty',disc:'22% OFF'},
-{name:'Football',price:40000,old:50000,img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500',cat:'Sports',disc:'20% OFF'},
-{name:'Headphones',price:75000,old:95000,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',cat:'Electronics',disc:'21% OFF'}
-];
-    
+  }).join('');
+}
 
 const firebaseConfig = {
   apiKey: "AIzaSyDSVAUzc_PhAjYIz33d3IeVLOYDqkANyhk",
@@ -350,53 +189,17 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 window.saveOrderToFirebase = async function(order){ const docRef = await addDoc(collection(db, "orders"), order); return docRef.id; };
 
-// Listen LIVE to Firebase - when Admin adds/deletes, shop updates for EVERYONE
 onSnapshot(collection(db, "products"), (snapshot) => {
   let firebaseProducts = snapshot.docs.map(doc => doc.data());
   allProducts = firebaseProducts.length ? firebaseProducts : defaultProducts;
-  showProducts(allProducts);
   filterProducts();
 }, (error) => {
   allProducts = defaultProducts;
   showProducts(allProducts);
 });
+
+showProducts(allProducts);
+updateCart();
 </script>
-<div style="background:#ffeef0; padding:15px; text-align:center; font-weight:bold; margin:20px; border-radius:10px;">
-💰 HOW TO PAY - LIPA NA M-PESA<br>
-1. Order on WhatsApp<br>
-2. We will send you M-Pesa details<br>
-3. Send payment + screenshot<br>
-4. We deliver!
-</div>
-//*<script>
-function addFallback(name, price){
-  let c = JSON.parse(localStorage.getItem('myCart') || '[]');
-  c.push({name:name, price:price, qty:1});
-  localStorage.setItem('myCart', JSON.stringify(c));
-  let total = c.reduce((s,x)=>s + x.price*x.qty, 0);
-document.querySelectorAll('div').forEach(d=>{ if(d.textContent.includes('Cart:')) d.textContent = 'Cart: ' + c.length + ' items - Total: ' + total + ' TZS'; });
-  alert(name + ' added to cart! Cart now: ' + c.length);
-}
-let shopDiv = document.getElementById("shop");
-if(shopDiv){
-shopDiv.innerHTML = shopDiv.innerHTML = `
-<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px"><img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?w=400" style="width:100%;border-radius:10px"><br>Kisu - 28000 TZS <button onclick="addFallback('Kisu',28000)">Add</button></div>
-<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" style="width:100%;border-radius:10px"><br>Bata - 200000 TZS <button onclick="addFallback('Bata',200000)">Add</button></div>
-<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:10px"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400" style="width:100%;border-radius:10px"><br>Kuku - 8000 TZS <button onclick="addFallback('Kuku',8000)">Add</button></div>
-`;
-
-}
-let cb = document.createElement('button');
-cb.textContent = 'Checkout via WhatsApp';
-cb.style = 'background:#25D366;color:white;padding:15px;font-size:18px;border:none;border-radius:10px;width:90%;margin:10px';
-cb.onclick = doCheckout;
-shopDiv.after(cb);
-let clearBtn = document.createElement('button');
-clearBtn.textContent = 'Clear Cart';
-clearBtn.style = 'background:#ccc;padding:10px;font-size:16px;border:none;border-radius:10px;width:90%;margin:10px';
-clearBtn.onclick = function(){ localStorage.removeItem('myCart'); alert('Cart cleared!'); location.reload(); };
-shopDiv.after(clearBtn);
-</script>*/
 </body>
-
 </html>
