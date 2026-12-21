@@ -100,6 +100,7 @@ window.removeFromCart = function(idx){
   updateCart();
 }
 
+window.setDelivery = function(v){ selectedDelivery = v; updateCart(); }
 function updateCart(){
   let delivery = cart.length===0 ? 0 : parseInt(selectedDelivery);
   let subtotal = cart.reduce((s,i)=>s+i.price,0);
@@ -109,7 +110,7 @@ function updateCart(){
   document.getElementById('cart').innerHTML =
     '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
     '<label>Delivery Area:</label><br>' +
-'<select id="location" onchange="selectedDelivery=this.value;updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+'<select id="location" onchange="window.setDelivery(this.value)"  style="width:100%;padding:8px;margin:6px 0;">' +
 '<option value="5000-Mbagala">Mbagala / Temeke - 5000</option>' +
     '<option value="5000-Ilala">Ilala / Kariakoo - 5000</option>' +
     '<option value="7000-Kinondoni">Kinondoni / Msasani - 7000</option>' +
