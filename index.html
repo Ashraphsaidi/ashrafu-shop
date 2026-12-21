@@ -124,7 +124,11 @@ function updateCart(){
     '<b>Total: ' + total + ' TZS</b>';
   // keep selected value
   let sel = document.getElementById('location');
-  if(sel) sel.value = selectedDelivery + '-' + sel.options[sel.selectedIndex]?.text.split(' - ')[0] || sel.value;
+  let sel = document.getElementById('location');
+if(sel){
+  for(let o of sel.options){
+    if(o.value.split('-')[0]==selectedDelivery){ sel.value=o.value; break; }
+  }
 }
 
 window.checkout = async function(){
