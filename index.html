@@ -105,8 +105,7 @@ function updateCart(){
   let subtotal = cart.reduce((s,i)=>s+i.price,0);
   if(subtotal >= 100000) delivery = 0;
   let total = subtotal + delivery;
-  let list = cart.map((i,idx)=> i.name + ' - ' + i.price + ' TZS <button onclick="removeFromCart('+idx+')" style="background:red;color:white;border:none;padding:4px 8px;border-radius:5px;margin-left:8px;cursor:pointer;">❌</button>').join('<br>');
-
+  let list = cart.map((i,idx)=> `<div class="cart-item"><span>${i.name} - ${i.price} TZS</span><button class="remove-btn" onclick="removeFromCart(${idx})">✕</button></div>`).join('');
   document.getElementById('cart').innerHTML =
     '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
     '<label>Delivery Area:</label><br>' +
