@@ -101,7 +101,6 @@ window.removeFromCart = function(idx){
 }
 
 function updateCart(){
- selectedDelivery=localStorage.getItem('del');}catch(e){}
   let delivery = cart.length===0 ? 0 : parseInt(selectedDelivery);
   let subtotal = cart.reduce((s,i)=>s+i.price,0);
   if(subtotal >= 100000) delivery = 0;
