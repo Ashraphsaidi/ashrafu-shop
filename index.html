@@ -127,7 +127,7 @@ onchange="selectedDelivery=this.value;localStorage.setItem('del',this.value);upd
     '<b>Total: ' + total + ' TZS</b>';
   let sel = document.getElementById('location');
 if(sel) sel.value = selectedDelivery;
-}
+}}
 
 window.checkout = async function(){
   if(cart.length===0){ alert('Cart is empty! Add something first'); return; }
