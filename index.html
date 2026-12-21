@@ -82,7 +82,7 @@ const defaultProducts = [
 let allProducts = defaultProducts;
 let cart = [];
 let currentCat = 'All';
-let selectedDelivery = [];
+let selectedDelivery = "5000-Mbagala";
 
 window.addToCart = function(name, price){
   cart.push({name:name, price:price});
@@ -101,6 +101,7 @@ window.removeFromCart = function(idx){
 }
 
 function updateCart(){
+try{if(localStorage.getItem('del')) selectedDelivery=localStorage.getItem('del');}catch(e){}
   let delivery = cart.length===0 ? 0 : parseInt(selectedDelivery);
   let subtotal = cart.reduce((s,i)=>s+i.price,0);
   if(subtotal >= 100000) delivery = 0;
@@ -109,7 +110,9 @@ function updateCart(){
   document.getElementById('cart').innerHTML =
     '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
     '<label>Delivery Area:</label><br>' +
-    '<select id="location" onchange="selectedDelivery=this.value;updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+    '<select id="location" 
+onchange="selectedDelivery=this.value;localStorage.setItem('del',this.value);updateCart()"
+ style="width:100%;padding:8px;margin:6px 0;">' +
     '<option value="5000-Mbagala">Mbagala / Temeke - 5000</option>' +
     '<option value="5000-Ilala">Ilala / Kariakoo - 5000</option>' +
     '<option value="7000-Kinondoni">Kinondoni / Msasani - 7000</option>' +
