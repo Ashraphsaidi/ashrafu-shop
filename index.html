@@ -101,7 +101,7 @@ window.removeFromCart = function(idx){
 }
 
 function updateCart(){
-try{if(localStorage.getItem('del')) selectedDelivery=localStorage.getItem('del');}catch(e){}
+ selectedDelivery=localStorage.getItem('del');}catch(e){}
   let delivery = cart.length===0 ? 0 : parseInt(selectedDelivery);
   let subtotal = cart.reduce((s,i)=>s+i.price,0);
   if(subtotal >= 100000) delivery = 0;
@@ -111,7 +111,7 @@ try{if(localStorage.getItem('del')) selectedDelivery=localStorage.getItem('del')
     '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
     '<label>Delivery Area:</label><br>' +
     '<select id="location" 
-onchange="selectedDelivery=this.value;localStorage.setItem('del',this.value);updateCart()"
+onchange="selectedDelivery=this.value;updateCart()"
  style="width:100%;padding:8px;margin:6px 0;">' +
     '<option value="5000-Mbagala">Mbagala / Temeke - 5000</option>' +
     '<option value="5000-Ilala">Ilala / Kariakoo - 5000</option>' +
@@ -127,7 +127,7 @@ onchange="selectedDelivery=this.value;localStorage.setItem('del',this.value);upd
     '<b>Total: ' + total + ' TZS</b>';
   let sel = document.getElementById('location');
 if(sel) sel.value = selectedDelivery;
-}}
+}
 
 window.checkout = async function(){
   if(cart.length===0){ alert('Cart is empty! Add something first'); return; }
