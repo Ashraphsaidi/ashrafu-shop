@@ -82,7 +82,7 @@ const defaultProducts = [
 let allProducts = defaultProducts;
 let cart = [];
 let currentCat = 'All';
-let selectedDelivery = "5000";
+let selectedDelivery = "5000-Mbagala";
 
 window.addToCart = function(name, price){
   cart.push({name:name, price:price});
@@ -109,7 +109,7 @@ function updateCart(){
   document.getElementById('cart').innerHTML =
     '🛒 Cart: ' + cart.length + ' items<br><br>' + (list || 'Cart is empty') + '<br><br>' +
     '<label>Delivery Area:</label><br>' +
-    '<select id="location" onchange="selectedDelivery=this.value.split(\'-\')[0];updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
+    '<select id="location" onchange="selectedDelivery=this.value;updateCart()" style="width:100%;padding:8px;margin:6px 0;">' +
     '<option value="5000-Mbagala">Mbagala / Temeke - 5000</option>' +
     '<option value="5000-Ilala">Ilala / Kariakoo - 5000</option>' +
     '<option value="7000-Kinondoni">Kinondoni / Msasani - 7000</option>' +
@@ -122,14 +122,9 @@ function updateCart(){
     'Subtotal: ' + subtotal + ' TZS<br>' +
     'Delivery: ' + (delivery===0 ? 'FREE' : delivery + ' TZS') + '<br>' +
     '<b>Total: ' + total + ' TZS</b>';
-  // keep selected value
   let sel = document.getElementById('location');
-  let sel = document.getElementById('location');
-if(sel){
-  for(let o of sel.options){
-    if(o.value.split('-')[0]==selectedDelivery){ sel.value=o.value; break; }
-  }
-}
+if(sel) sel.value = selectedDelivery;
+
 
 window.checkout = async function(){
   if(cart.length===0){ alert('Cart is empty! Add something first'); return; }
