@@ -210,5 +210,10 @@ onSnapshot(collection(db, "products"), (snapshot) => {
 showProducts(allProducts);
 updateCart();
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+  </script>
 </body>
 </html>
