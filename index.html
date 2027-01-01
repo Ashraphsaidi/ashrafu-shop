@@ -150,9 +150,9 @@ window.checkout = async function(){
   let msg = "Hello! I want to order:%0A";
   cart.forEach(i=>{ msg += "- "+i.name+" - "+i.price+" TZS%0A"; });
   msg += "%0ASubtotal: "+subtotal+" TZS%0ADelivery ("+areaName+"): "+delivery+" TZS%0ATotal: "+total+" TZS%0AName: "+name+"%0APhone: "+phone+"%0ALocation: "+areaName+" - "+address+"%0AM-Pesa Code: "+mpesaCode;
-  window.open('https://wa.me/255715146945?text='+msg,'_blank');
   cart=[]; updateCart();
-  alert("Order placed! We will contact you on WhatsApp");
+alert("Order placed! Tap OK to send your order on WhatsApp");
+window.location.href='https://wa.me/255715146945?text='+msg;
 }
 
 window.setCat = function(cat, btn){
