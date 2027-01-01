@@ -1,21 +1,17 @@
 {
   "name": "Ashrafu Shop",
   "short_name": "Ashrafu Shop",
+  "id": "./",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0a7a42",
   "icons": [
     {
-      "src": "IMG-20270101-WA9210.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "IMG-20270101-WA9801.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
